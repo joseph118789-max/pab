@@ -11,6 +11,7 @@ PersonaOS Agent Bridge (PAB) is a local-first universal control plane for creati
 - ⚡ **MiniMax Coding CLI (`mcode`)** (High-throughput coding agent, Markdown agents, skills)
 - 🚀 **DeepSeek Shell (`dsh`)** (DeepSeek Harness, modular cordis profiles, skill registry)
 - 🥧 **Pi Coding Agent (`pi`)** (Minimalist extensible harness, tree sessions, native `AGENTS.md`)
+- 🐋 **Orca (`orca`)** (Orca ADE bots in `~/.orca/bots/<name>/`, bot chats, skills, shared memory)
 
 Instead of locking agent identities, prompt engineering, skills, and memory into a single vendor's proprietary runtime, PAB maintains a **canonical single source of truth** and compiles configurations into each platform's native format.
 
@@ -43,6 +44,31 @@ pab doctor
 pab providers list
 pab providers capabilities
 ```
+
+---
+
+## Orca Bot Support
+
+PAB manages [Orca](https://orca) ADE bots as a first-class provider (`orca`):
+
+```bash
+pab providers list                 # orca appears with its CLI version
+pab providers capabilities orca    # bots, skills, memory, sessions, chat_reopen
+pab agent deploy <agent> --to orca # compile a canonical agent into an Orca bot
+pab memory import orca             # import bot MEMORY.md / memory/*.md (untrusted)
+pab session list                   # Orca bot chats show up as orca:<bot>:<chat-id>
+```
+
+Rules PAB follows (see [ADR 0011](docs/adr/0011-orca-bot-provider.md)):
+
+- Orca owns `bot.json`, `AGENTS.md`, `CLAUDE.md` and `MEMORY.md`; PAB never writes them
+  for an existing bot. PAB writes only bot-owned `SOUL.md` plus its overlay `.pab/agent.json`.
+- Agent/model/effort preferences are applied through `orca bot set`, not manifest edits.
+- `delete` only removes bots PAB created (overlay present); Orca-owned bots are refused.
+- Deploying onto an existing unmanaged bot is refused unless the profile sets
+  `providers.orca.extensions.adopt = true` (PAB would otherwise overwrite its `SOUL.md`).
+- Chat transcripts are not exposed by the Orca CLI, so exported sessions are metadata-only.
+- A bot `memory` symlink to the PAB shared store is skipped to avoid duplicate imports.
 
 ---
 

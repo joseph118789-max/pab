@@ -9,6 +9,7 @@ from pab.providers.codex.adapter import CodexAdapter
 from pab.providers.dsh.adapter import DshAdapter
 from pab.providers.minimax.adapter import MinimaxAdapter
 from pab.providers.openclaw.adapter import OpenClawAdapter
+from pab.providers.orca.adapter import OrcaAdapter
 from pab.providers.pi.adapter import PiAdapter
 
 
@@ -25,6 +26,7 @@ class ProviderRegistry:
             "minimax": MinimaxAdapter(workspace_root=workspace_root),
             "dsh": DshAdapter(workspace_root=workspace_root),
             "pi": PiAdapter(workspace_root=workspace_root),
+            "orca": OrcaAdapter(workspace_root=workspace_root),
         }
 
     def get(self, name: str) -> Optional[AgentProvider]:

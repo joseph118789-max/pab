@@ -71,6 +71,8 @@ class CapabilityRegistry:
             "minimax": "mcode",
             "dsh": "dsh",
             "pi": "pi",
+            # Prefer orca-ide: plain `orca` on Linux may be the GNOME screen reader.
+            "orca": "orca-ide",
         }
         cand = bin_candidates.get(provider.name, provider.name)
         which_path = shutil.which(cand)

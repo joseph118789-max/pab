@@ -85,7 +85,7 @@ def search_memories(
 
 @memory_app.command("import")
 def import_provider_memory(
-    provider_name: str = typer.Argument(..., help="Source provider (openclaw|codex|claude|agy)"),
+    provider_name: str = typer.Argument(..., help="Source provider (openclaw|codex|claude|agy|dsh|pi|orca)"),
 ):
     """Import memories from a native provider into the Memory Hub (tagged untrusted for safety)."""
     hub = MemoryHub()

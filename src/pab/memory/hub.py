@@ -122,6 +122,9 @@ class MemoryHub:
         elif provider_name == "pi":
             from pab.providers.pi.memory import list_pi_memories
             imported_items = list_pi_memories()
+        elif provider_name == "orca":
+            from pab.providers.orca.memory import list_orca_memories
+            imported_items = list_orca_memories()
 
         added = 0
         skipped = 0
